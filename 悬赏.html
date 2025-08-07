@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悬赏邦 - 任务悬赏平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#f97316',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .gradient-overlay {
+                background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            }
+            .modal-backdrop {
+                backdrop-filter: blur(4px);
+            }
+            .nav-scrolled {
+                @apply shadow-md bg-white/95 backdrop-blur-sm;
+            }
+            .progress-bar {
+                height: 6px;
+                background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+                border-radius: 3px;
+                transition: width 0.5s ease;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- 网站Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-primary to-blue-400 flex items-center justify-center">
+                        <i class="fa fa-bullhorn text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-primary">悬赏邦</span>
+                </div>
+                
+                <!-- 桌面端导航链接 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="font-medium text-primary">首页</a>
+                    <a href="#tasks" class="font-medium text-gray-600 hover:text-primary transition-colors">任务广场</a>
+                    <a href="#publish" class="font-medium text-gray-600 hover:text-primary transition-colors">发布任务</a>
+                    <a href="#categories" class="font-medium text-gray-600 hover:text-primary transition-colors">任务分类</a>
+                    <a href="#how-it-works" class="font-medium text-gray-600 hover:text-primary transition-colors">如何工作</a>
+                </nav>
+                
+                <!-- 用户操作区 -->
+                <div class="flex items-center space-x-4">
+                    <!-- 通知图标 -->
+                    <div class="relative">
+                        <button class="text-gray-600 hover:text-primary focus:outline-none notification-btn">
+                            <i class="fa fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-danger text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        <!-- 通知下拉框 -->
+                        <div class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg py-1 hidden notification-dropdown z-50">
+                            <div class="px-4 py-2 border-b border-gray-100">
+                                <h4 class="font-medium">消息通知</h4>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <a href="#" class="block px-4 py-3 text-sm border-b border-gray-100 bg-blue-50">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0">
+                                            <i class="fa fa-check-circle text-success mt-1"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-gray-800">您接取的"LOGO设计"任务已审核通过</p>
+                                            <p class="text-gray-500 mt-1">10分钟前</p>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-sm border-b border-gray-100">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0">
+                                            <i class="fa fa-clock-o text-warning mt-1"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-gray-800">您发布的"小程序开发"任务有新的申请者</p>
+                                            <p class="text-gray-500 mt-1">1小时前</p>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-sm">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0">
+                                            <i class="fa fa-info-circle text-primary mt-1"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-gray-800">平台新功能上线：现在可以设置任务难度标签</p>
+                                            <p class="text-gray-500 mt-1">昨天</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="px-4 py-2 border-t border-gray-100 text-center">
+                                <a href="#notifications" class="text-sm text-primary hover:text-primary/80">查看全部</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 登录状态下显示 -->
+                    <div class="hidden user-menu-container relative">
+                        <button class="flex items-center space-x-2 focus:outline-none user-menu-button">
+                            <img src="https://picsum.photos/id/1005/100" alt="用户头像" class="w-8 h-8 rounded-full">
+                            <span class="font-medium">用户名</span>
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <!-- 用户下拉菜单 -->
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden user-dropdown">
+                            <a href="#user-center" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fa fa-user mr-2"></i>个人中心
+                            </a>
+                            <a href="#my-tasks" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fa fa-tasks mr-2"></i>我的任务
+                            </a>
+                            <a href="#my-wallet" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fa fa-wallet mr-2"></i>我的钱包
+                            </a>
+                            <a href="#invite" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fa fa-share-alt mr-2"></i>邀请好友
+                            </a>
+                            <div class="border-t border-gray-100 my-1"></div>
+                            <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 logout-btn">
+                                <i class="fa fa-sign-out mr-2"></i>退出登录
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 未登录状态下显示 -->
+                    <button class="w-full py-2 text-left font-medium text-primary login-btn hidden md:block">
+                        <i class="fa fa-user-circle mr-2"></i>登录
+                    </button>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden text-gray-600 focus:outline-none" id="mobile-menu-button">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div class="md:hidden hidden bg-white border-t" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block py-2 font-medium text-primary">首页</a>
+                <a href="#tasks" class="block py-2 font-medium text-gray-600">任务广场</a>
+                <a href="#publish" class="block py-2 font-medium text-gray-600">发布任务</a>
+                <a href="#categories" class="block py-2 font-medium text-gray-600">任务分类</a>
+                <a href="#how-it-works" class="block py-2 font-medium text-gray-600">如何工作</a>
+                <button class="w-full py-2 text-left font-medium text-primary login-btn">
+                    <i class="fa fa-user-circle mr-2"></i>登录
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 登录模态框 -->
+    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden transform transition-all">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">用户登录</h3>
+                    <button class="text-gray-400 hover:text-gray-500 close-modal" data-modal="login-modal">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-envelope text-gray-400"></i>
+                            </div>
+                            <input type="email" id="login-email" name="email" required
+                                class="pl-10 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="login-password" name="password" required
+                                class="pl-10 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-600">记住我</label>
+                        </div>
+                        <a href="#" class="text-sm text-primary hover:text-primary/80">忘记密码？</a>
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                            登录
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">还没有账号？</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <a href="#register" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-secondary hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary">
+                            注册账号
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 任务广场区域 -->
+    <section id="tasks" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-900 mb-3">任务广场</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">发现适合你的悬赏任务，完成任务赚取奖励，提升你的技能与信誉</p>
+            </div>
+            
+            <!-- 筛选区域 -->
+            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6 mb-8">
+                <form id="task-filter-form" class="space-y-4 md:space-y-0 md:flex md:flex-wrap md:items-center md:gap-4">
+                    <div class="w-full md:w-auto flex-1">
+                        <label for="filter-category" class="block text-sm font-medium text-gray-700 mb-1">任务分类</label>
+                        <select id="filter-category" name="filter-category"
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-2 border">
+                            <option value="">全部分类</option>
+                            <option value="设计创意">设计创意</option>
+                            <option value="程序开发">程序开发</option>
+                            <option value="市场推广">市场推广</option>
+                            <option value="调研问卷">调研问卷</option>
+                            <option value="文案写作">文案写作</option>
+                        </select>
+                    </div>
+                    
+                    <div class="w-full md:w-auto flex-1">
+                        <label for="filter-reward" class="block text-sm font-medium text-gray-700 mb-1">奖励金额</label>
+                        <select id="filter-reward" name="filter-reward"
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-2 border">
+                            <option value="">全部金额</option>
+                            <option value="0-100">100元以下</option>
+                            <option value="100-500">100-500元</option>
+                            <option value="500-1000">500-1000元</option>
+                            <option value="1000+">1000元以上</option>
+                        </select>
+                    </div>
+                    
+                    <div class="w-full md:w-auto flex-1">
+                        <label for="filter-difficulty" class="block text-sm font-medium text-gray-700 mb-1">任务难度</label>
+                        <select id="filter-difficulty" name="filter-difficulty"
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-2 border">
+                            <option value="">全部难度</option>
+                            <option value="简单">简单</option>
+                            <option value="中等">中等</option>
+                            <option value="较难">较难</option>
+                            <option value="专业">专业</option>
+                        </select>
+                    </div>
+                    
+                    <div class="w-full md:w-auto flex-1">
+                        <label for="filter-status" class="block text-sm font-medium text-gray-700 mb-1">任务状态</label>
+                        <select id="filter-status" name="filter-status"
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-2 border">
+                            <option value="active">可接取</option>
+                            <option value="pending">进行中</option>
+                            <option value="completed">已完成</option>
+                        </select>
+                    </div>
+                    
+                    <div class="w-full md:w-auto flex items-end">
+                        <button type="submit" class="w-full md:w-auto px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-filter mr-2"></i>筛选
+                        </button>
+                        <button type="reset" class="w-full md:w-auto ml-0 md:ml-2 mt-2 md:mt-0 px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            重置
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 任务列表 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 任务卡片1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover-lift card-shadow task-card" data-category="设计创意" data-reward="500-1000" data-difficulty="中等">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-blue-100 text-primary text-xs font-medium px-2.5 py-0.5 rounded-full">设计创意</span>
+                            <span class="text-xs font-medium bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full">可接取</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 task-title">公司LOGO设计，现代简约风格</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">新成立的科技公司需要设计一个LOGO，要求现代简约风格，能够体现科技感和创新精神</p>
+                        
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <div class="flex items-center mr-4">
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>剩余5天</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-signal mr-1"></i>
+                                <span>中等难度</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/1074/100" alt="发布者头像" class="w-6 h-6 rounded-full mr-2">
+                                <span class="text-xs text-gray-600">王经理</span>
+                            </div>
+                            <span class="font-bold text-secondary text-lg">¥800</span>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button class="w-full py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors text-sm font-medium view-task-btn">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 任务卡片2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover-lift card-shadow task-card" data-category="市场推广" data-reward="0-100" data-difficulty="简单">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-purple-100 text-purple-600 text-xs font-medium px-2.5 py-0.5 rounded-full">市场推广</span>
+                            <span class="text-xs font-medium bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full">可接取</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 task-title">APP下载注册推广</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">引导新用户下载并注册指定APP，完成新手任务即可获得奖励，每人限做一次</p>
+                        
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <div class="flex items-center mr-4">
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>剩余10天</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-signal mr-1"></i>
+                                <span>简单</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/1066/100" alt="发布者头像" class="w-6 h-6 rounded-full mr-2">
+                                <span class="text-xs text-gray-600">李推广</span>
+                            </div>
+                            <span class="font-bold text-secondary text-lg">¥20</span>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button class="w-full py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors text-sm font-medium view-task-btn">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 任务卡片3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover-lift card-shadow task-card" data-category="程序开发" data-reward="1000+" data-difficulty="专业">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-indigo-100 text-indigo-600 text-xs font-medium px-2.5 py-0.5 rounded-full">程序开发</span>
+                            <span class="text-xs font-medium bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full">可接取</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 task-title">企业官网改版开发</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">现有企业官网改版，需要前端+后端开发，要求响应式设计，包含产品展示、新闻资讯等模块</p>
+                        
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <div class="flex items-center mr-4">
+                                <i class="fa fa-clock-o mr-1"></i>
+                                <span>剩余30天</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-signal mr-1"></i>
+                                <span>专业</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/1012/100" alt="发布者头像" class="w-6 h-6 rounded-full mr-2">
+                                <span class="text-xs text-gray-600">张技术</span>
+                            </div>
+                            <span class="font-bold text-secondary text-lg">¥5000</span>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button class="w-full py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors text-sm font-medium view-task-btn">
+                            查看详情
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 加载更多 -->
+            <div class="mt-10 text-center">
+                <button id="load-more-tasks" class="px-6 py-3 border border-primary text-primary rounded-full hover:bg-primary/5 transition-colors">
+                    加载更多任务 <i class="fa fa-chevron-down ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 任务详情模态框 -->
+    <div id="task-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto transform transition-all">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">任务详情</h3>
+                    <button class="text-gray-400 hover:text-gray-500 close-modal" data-modal="task-detail-modal">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <span class="bg-blue-100 text-primary text-sm font-medium px-3 py-1 rounded-full">设计创意</span>
+                    <h2 class="text-2xl font-bold mt-3 mb-4">公司LOGO设计，现代简约风格</h2>
+                    
+                    <div class="flex flex-wrap gap-6 text-sm text-gray-600 mb-6">
+                        <div class="flex items-center">
+                            <i class="fa fa-money text-primary mr-2"></i>
+                            <span>预算：<span class="font-medium text-secondary">¥800</span></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-calendar text-primary mr-2"></i>
+                            <span>截止日期：2023-06-22</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker text-primary mr-2"></i>
+                            <span>线上完成</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-signal text-primary mr-2"></i>
+                            <span>难度：中等</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-users text-primary mr-2"></i>
+                            <span>已申请：3人</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium text-lg mb-2">任务描述</h4>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-gray-700">新成立的科技公司需要设计一个LOGO，要求如下：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-700">
+                                <li>现代简约风格，能够体现科技感和创新精神</li>
+                                <li>需要提供3-5个方案供选择</li>
+                                <li>最终需要提供AI、PSD等源文件</li>
+                                <li>需要提供LOGO应用场景示例（如名片、网站等）</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium text-lg mb-2">相关附件</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center bg-gray-50 px-3 py-2 rounded-lg">
+                                <i class="fa fa-file-image-o text-primary mr-2"></i>
+                                <span class="text-sm">参考设计1.png</span>
+                                <button class="ml-2 text-gray-400 hover:text-primary">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center bg-gray-50 px-3 py-2 rounded-lg">
+                                <i class="fa fa-file-text-o text-primary mr-2"></i>
+                                <span class="text-sm">需求说明.docx</span>
+                                <button class="ml-2 text-gray-400 hover:text-primary">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-100 pt-4">
+                        <h4 class="font-medium text-lg mb-3">发布者信息</h4>
+                        <div class="flex items-center">
+                            <img src="https://picsum.photos/id/1074/100" alt="发布者头像" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <div class="font-medium">王经理</div>
+                                <div class="text-sm text-gray-500">某科技有限公司 · 认证企业</div>
+                                <div class="flex items-center mt-1">
+                                    <div class="flex">
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                        <i class="fa fa-star text-yellow-400"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-500 ml-2">5.0 (12条评价)</span>
+                                </div>
+                            </div>
+                            <button class="ml-auto px-4 py-2 border border-primary text-primary rounded-full text-sm font-medium hover:bg-primary/5 transition-colors">
+                                <i class="fa fa-comment mr-1"></i>联系
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-end">
+                    <button class="px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-colors close-modal" data-modal="task-detail-modal">
+                        取消
+                    </button>
+                    <button class="px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors login-required apply-task">
+                        申请接手任务
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提交任务成果模态框 -->
+    <div id="submit-task-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto transform transition-all">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">提交任务成果</h3>
+                    <button class="text-gray-400 hover:text-gray-500 close-modal" data-modal="submit-task-modal">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="submit-task-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">任务名称</label>
+                        <div class="bg-gray-50 p-3 rounded-lg text-gray-800">公司LOGO设计，现代简约风格</div>
+                    </div>
+                    
+                    <div>
+                        <label for="task-result-desc" class="block text-sm font-medium text-gray-700 mb-1">成果描述</label>
+                        <textarea id="task-result-desc" rows="4" required
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                            placeholder="请详细描述你完成的任务成果..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">上传成果文件</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg">
+                            <div class="space-y-1 text-center">
+                                <i class="fa fa-cloud-upload text-gray-400 text-3xl mb-2"></i>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="file-upload" class="relative cursor-pointer bg-white rounded-lg font-medium text-primary hover:text-primary/80">
+                                        <span>上传文件</span>
+                                        <input id="file-upload" name="file-upload" type="file" class="sr-only" multiple>
+                                    </label>
+                                    <p class="pl-1">或拖放文件</p>
+                                </div>
+                                <p class="text-xs text-gray-500">支持PNG, JPG, PDF, DOCX (最大20MB)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end gap-4 pt-4 border-t border-gray-100">
+                        <button type="button" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-colors close-modal" data-modal="submit-task-modal">
+                            取消
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors">
+                            提交审核
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发布任务模态框 -->
+    <div id="publish-task-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto transform transition-all">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">发布任务</h3>
+                    <button class="text-gray-400 hover:text-gray-500 close-modal" data-modal="publish-task-modal">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="publish-task-form" class="space-y-6">
+                    <div>
+                        <label for="task-title" class="block text-sm font-medium text-gray-700 mb-1">任务标题</label>
+                        <input type="text" id="task-title" name="task-title" required
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border"
+                            placeholder="请填写清晰的任务标题">
+                    </div>
+                    
+                    <div>
+                        <label for="task-category" class="block text-sm font-medium text-gray-700 mb-1">任务分类</label>
+                        <select id="task-category" name="task-category" required
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border">
+                            <option value="">请选择任务分类</option>
+                            <option value="设计创意">设计创意</option>
+                            <option value="程序开发">程序开发</option>
+                            <option value="市场推广">市场推广</option>
+                            <option value="调研问卷">调研问卷</option>
+                            <option value="文案写作">文案写作</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="task-difficulty" class="block text-sm font-medium text-gray-700 mb-1">任务难度</label>
+                        <select id="task-difficulty" name="task-difficulty" required
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border">
+                            <option value="">请选择难度</option>
+                            <option value="简单">简单</option>
+                            <option value="中等">中等</option>
+                            <option value="较难">较难</option>
+                            <option value="专业">专业</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="task-reward" class="block text-sm font-medium text-gray-700 mb-1">任务奖励金额 (元)</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-money text-gray-400"></i>
+                            </div>
+                            <input type="number" id="task-reward" name="task-reward" min="1" required
+                                class="pl-10 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border"
+                                placeholder="请填写任务奖励金额">
+                            <div class="absolute inset-y-0 right-3 flex items-center text-gray-500">
+                                <span>平台将收取10%服务费</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="task-deadline" class="block text-sm font-medium text-gray-700 mb-1">任务截止日期</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-calendar text-gray-400"></i>
+                            </div>
+                            <input type="date" id="task-deadline" name="task-deadline" required
+                                class="pl-10 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="task-description" class="block text-sm font-medium text-gray-700 mb-1">任务详细描述</label>
+                        <textarea id="task-description" rows="6" required
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 focus:ring-opacity-50 px-4 py-3 border"
+                            placeholder="请详细描述任务要求、交付标准等信息..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">上传参考附件 (可选)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg">
+                            <div class="space-y-1 text-center">
+                                <i class="fa fa-paperclip text-gray-400 text-3xl mb-2"></i>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="task-attachments" class="relative cursor-pointer bg-white rounded-lg font-medium text-primary hover:text-primary/80">
+                                        <span>上传文件</span>
+                                        <input id="task-attachments" name="task-attachments" type="file" class="sr-only" multiple>
+                                    </label>
+                                    <p class="pl-1">或拖放文件</p>
+                                </div>
+                                <p class="text-xs text-gray-500">支持PNG, JPG, PDF, DOCX (最大20MB)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fa fa-info-circle text-primary mt-1"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-primary">发布须知</h3>
+                                <div class="mt-2 text-sm text-blue-700">
+                                    <p>1. 发布任务需先支付全额奖励金作为担保，任务完成后将发放给接取者</p>
+                                    <p>2. 平台将收取任务奖励金额的10%作为服务费用</p>
+                                    <p>3. 请确保任务内容合法合规，禁止发布违规任务</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end gap-4 pt-4 border-t border-gray-100">
+                        <button type="button" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-colors close-modal" data-modal="publish-task-modal">
+                            取消
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors login-required">
+                            确认发布 (需支付 ¥<span id="total-amount">0</span>)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户中心 -->
+    <section id="user-center" class="py-12 bg-gray-50 hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-900 mb-3">个人中心</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">管理你的任务、收益和个人信息</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- 侧边栏 -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-sm p-6 sticky top-20">
+                        <div class="text-center mb-6">
+                            <img src="https://picsum.photos/id/1005/100" alt="用户头像" class="w-20 h-20 rounded-full mx-auto mb-3">
+                            <h3 class="font-bold text-lg">用户名</h3>
+                            <div class="flex justify-center mt-1">
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star-half-o text-yellow-400"></i>
+                                </div>
+                                <span class="text-sm text-gray-500 ml-2">4.5 (28条评价)</span>
+                            </div>
+                            <div class="mt-3 inline-block px-3 py-1 bg-blue-100 text-primary text-xs rounded-full">
+                                信誉良好
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <a href="#user-center" class="flex items-center px-4 py-3 text-primary bg-blue-50 rounded-lg">
+                                <i class="fa fa-user-circle w-5 text-center mr-3"></i>
+                                <span>个人信息</span>
+                            </a>
+                            <a href="#my-tasks" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                <i class="fa fa-tasks w-5 text-center mr-3"></i>
+                                <span>我的任务</span>
+                            </a>
+                            <a href="#my-wallet" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                <i class="fa fa-wallet w-5 text-center mr-3"></i>
+                                <span>我的钱包</span>
+                            </a>
+                            <a href="#my-reviews" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                <i class="fa fa-comments w-5 text-center mr-3"></i>
+                                <span>我的评价</span>
+                            </a>
+                            <a href="#invite-friends" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                <i class="fa fa-share-alt w-5 text-center mr-3"></i>
+                                <span>邀请好友</span>
+                            </a>
+                            <a href="#settings" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                <i class="fa fa-cog w-5 text-center mr-3"></i>
+                                <span>账户设置</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 主内容区 -->
+                <div class="lg:col-span-3">
+                    <!-- 个人信息 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                        <h3 class="text-xl font-bold mb-6">个人信息</h3>
+                        
+                        <form id="profile-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="fullname" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                                    <input type="text" id="fullname" name="fullname"
+                                        class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                                        value="张三">
+                                </div>
+                                
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">手机号码</label>
+                                    <input type="tel" id="phone" name="phone"
+                                        class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                                        value="138****5678">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                                    <input type="email" id="email" name="email"
+                                        class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                                        value="example@mail.com">
+                                </div>
+                                
+                                <div>
+                                    <label for="profession" class="block text-sm font-medium text-gray-700 mb-1">职业</label>
+                                    <input type="text" id="profession" name="profession"
+                                        class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                                        value="UI设计师">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="introduction" class="block text-sm font-medium text-gray-700 mb-1">个人简介</label>
+                                <textarea id="introduction" rows="4"
+                                    class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                                    placeholder="请简单介绍一下自己...">5年UI设计经验，擅长现代简约风格设计，认真负责，按时交付。</textarea>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                    保存修改
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 我的任务统计 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">已发布任务</p>
+                                    <h4 class="text-3xl font-bold mt-1">8</h4>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fa fa-bullhorn text-primary text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">进行中</span>
+                                    <span class="font-medium">3</span>
+                                </div>
+                                <div class="flex justify-between text-sm mt-2">
+                                    <span class="text-gray-600">已完成</span>
+                                    <span class="font-medium">5</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">已接取任务</p>
+                                    <h4 class="text-3xl font-bold mt-1">15</h4>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fa fa-check-square-o text-green-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">进行中</span>
+                                    <span class="font-medium">2</span>
+                                </div>
+                                <div class="flex justify-between text-sm mt-2">
+                                    <span class="text-gray-600">已完成</span>
+                                    <span class="font-medium">13</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">累计收益</p>
+                                    <h4 class="text-3xl font-bold mt-1 text-secondary">¥12,580</h4>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
+                                    <i class="fa fa-money text-orange-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">可提现</span>
+                                    <span class="font-medium text-success">¥3,200</span>
+                                </div>
+                                <div class="flex justify-between text-sm mt-2">
+                                    <span class="text-gray-600">已提现</span>
+                                    <span class="font-medium">¥9,380</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 邀请推广区域 -->
+    <section id="invite-friends" class="py-12 bg-gray-50 hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-900 mb-3">邀请好友</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">邀请好友加入平台，双方都能获得奖励</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                        <i class="fa fa-gift text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">邀请好友，共赢奖励</h3>
+                    <p class="text-gray-600">每成功邀请一位好友完成首次任务，你将获得<span class="text-primary font-medium">¥20</span>奖励，好友也将获得<span class="text-primary font-medium">¥10</span>新人奖励</p>
+                </div>
+                
+                <div class="mb-8">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <label for="invite-link" class="block text-sm font-medium text-gray-700 mb-1">你的邀请链接</label>
+                            <div class="relative">
+                                <input type="text" id="invite-link" readonly
+                                    class="block w-full rounded-l-lg border-gray-300 shadow-sm px-4 py-3 border"
+                                    value="https://xuanshangbang.com/invite?code=ABC123">
+                                <button id="copy-link" class="bg-primary text-white px-4 py-3 rounded-r-lg hover:bg-primary/90 transition-colors">
+                                    复制链接
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fa fa-weixin text-green-500 text-2xl mb-2"></i>
+                        <span class="text-sm">微信好友</span>
+                    </button>
+                    <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fa fa-qq text-blue-500 text-2xl mb-2"></i>
+                        <span class="text-sm">QQ好友</span>
+                    </button>
+                    <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fa fa-weibo text-red-500 text-2xl mb-2"></i>
+                        <span class="text-sm">微博</span>
+                    </button>
+                </div>
+                
+                <div class="border-t border-gray-100 pt-6">
+                    <h4 class="font-bold mb-4">邀请记录</h4>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">好友昵称</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">注册时间</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">奖励</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img src="https://picsum.photos/id/1027/100" alt="好友头像" class="w-6 h-6 rounded-full mr-2">
+                                            <span>李四</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-15</td>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">已完成首单</span>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">¥20 (已到账)</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img src="https://picsum.photos/id/1062/100" alt="好友头像" class="w-6 h-6 rounded-full mr-2">
+                                            <span>王五</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-20</td>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">已注册未完成</span>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">待发放</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 评价模态框 -->
+    <div id="review-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden transform transition-all">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">评价任务参与者</h3>
+                    <button class="text-gray-400 hover:text-gray-500 close-modal" data-modal="review-modal">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <p class="text-sm text-gray-600 mb-3">请对"公司LOGO设计"任务的参与者进行评价</p>
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/1005/100" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <div class="font-medium">设计师小张</div>
+                            <div class="text-sm text-gray-500">完成于 2023-06-10</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">评分</label>
+                        <div class="flex text-2xl text-gray-300" id="rating-stars">
+                            <i class="fa fa-star cursor-pointer hover:text-yellow-400 transition-colors"></i>
+                            <i class="fa fa-star cursor-pointer hover:text-yellow-400 transition-colors"></i>
+                            <i class="fa fa-star cursor-pointer hover:text-yellow-400 transition-colors"></i>
+                            <i class="fa fa-star cursor-pointer hover:text-yellow-400 transition-colors"></i>
+                            <i class="fa fa-star cursor-pointer hover:text-yellow-400 transition-colors"></i>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="review-content" class="block text-sm font-medium text-gray-700 mb-1">评价内容</label>
+                        <textarea id="review-content" rows="4"
+                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 px-4 py-3 border"
+                            placeholder="请分享你的体验和评价..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end gap-4">
+                    <button class="px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-colors close-modal" data-modal="review-modal">
+                        取消
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors">
+                        提交评价
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('nav-scrolled');
+            } else {
+                header.classList.remove('nav-scrolled');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 用户菜单切换
+        document.querySelector('.user-menu-button')?.addEventListener('click', function() {
+            const userDropdown = document.querySelector('.user-dropdown');
+            userDropdown.classList.toggle('hidden');
+        });
+        
+        // 通知菜单切换
+        document.querySelector('.notification-btn')?.addEventListener('click', function() {
+            const notificationDropdown = document.querySelector('.notification-dropdown');
+            notificationDropdown.classList.toggle('hidden');
+        });
+        
+        // 模态框控制
+        document.querySelectorAll('.login-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.getElementById('login-modal').classList.remove('hidden');
+            });
+        });
+        
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modalId = this.getAttribute('data-modal');
+                document.getElementById(modalId).classList.add('hidden');
+            });
+        });
+        
+        // 点击模态框背景关闭
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+            backdrop.addEventListener('click', function() {
+                this.parentElement.classList.add('hidden');
+            });
+        });
+        
+        // 任务详情查看
+        document.querySelectorAll('.view-task-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const taskCard = this.closest('.task-card');
+                const taskTitle = taskCard.querySelector('.task-title').textContent;
+                document.querySelector('#task-detail-modal h2').textContent = taskTitle;
+                document.getElementById('task-detail-modal').classList.remove('hidden');
+            });
+        });
+        
+        // 任务筛选功能
+        document.getElementById('task-filter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const category = document.getElementById('filter-category').value;
+            const reward = document.getElementById('filter-reward').value;
+            const difficulty = document.getElementById('filter-difficulty').value;
+            
+            document.querySelectorAll('.task-card').forEach(card => {
+                let show = true;
+                
+                if (category && card.getAttribute('data-category') !== category) {
+                    show = false;
+                }
+                
+                if (reward && card.getAttribute('data-reward') !== reward) {
+                    show = false;
+                }
+                
+                if (difficulty && card.getAttribute('data-difficulty') !== difficulty) {
+                    show = false;
+                }
+                
+                card.style.display = show ? 'block' : 'none';
+            });
+        });
+        
+        // 发布任务金额计算
+        document.getElementById('task-reward').addEventListener('input', function() {
+            const reward = parseInt(this.value) || 0;
+            const serviceFee = reward * 0.1; // 10%服务费
+            const total = reward + serviceFee;
+            document.getElementById('total-amount').textContent = total.toFixed(2);
+        });
+        
+        // 复制邀请链接
+        document.getElementById('copy-link')?.addEventListener('click', function() {
+            const inviteLink = document.getElementById('invite-link');
+            inviteLink.select();
+            document.execCommand('copy');
+            
+            const originalText = this.textContent;
+            this.textContent = '已复制';
+            setTimeout(() => {
+                this.textContent = originalText;
+            }, 2000);
+        });
+        
+        // 评分功能
+        document.querySelectorAll('#rating-stars i').forEach((star, index) => {
+            star.addEventListener('click', function() {
+                document.querySelectorAll('#rating-stars i').forEach((s, i) => {
+                    if (i <= index) {
+                        s.classList.add('text-yellow-400');
+                        s.classList.remove('text-gray-300');
+                    } else {
+                        s.classList.remove('text-yellow-400');
+                        s.classList.add('text-gray-300');
+                    }
+                });
+            });
+        });
+        
+        // 登录验证（示例）
+        document.querySelectorAll('.login-required').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // 实际应用中应检查真实登录状态
+                const isLoggedIn = document.querySelector('.user-menu-container')?.classList.contains('hidden') === false;
+                
+                if (!isLoggedIn) {
+                    e.preventDefault();
+                    document.getElementById('login-modal').classList.remove('hidden');
+                    alert('请先登录后操作');
+                } else if (this.classList.contains('apply-task')) {
+                    // 申请任务后跳转到提交成果
+                    document.getElementById('task-detail-modal').classList.add('hidden');
+                    setTimeout(() => {
+                        document.getElementById('submit-task-modal').classList.remove('hidden');
+                    }, 300);
+                }
+            });
+        });
+        
+        // 页面导航
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                // 隐藏所有内容区域
+                document.querySelectorAll('section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // 显示目标区域
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
